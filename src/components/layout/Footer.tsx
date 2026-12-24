@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navLinks, contact } from "@/data/navigation";
 import { Container } from "@/components/ui/Container";
+import { Copyright } from "@/components/layout/Copyright";
 
 export function Footer() {
   return (
@@ -44,7 +45,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-muted">
-          <p>&copy; {new Date().getFullYear()} Spearhead. All rights reserved.</p>
+          <Copyright />
           <p>Technology Company &amp; Software Studio</p>
         </div>
       </Container>
