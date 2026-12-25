@@ -16,7 +16,7 @@ export function Products() {
   return (
     <section id="products" className="py-18 md:py-24 lg:py-30">
       <Container>
-        <Reveal>
+        <Reveal direction="left">
           <SectionLabel>05 / Products</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             Building products of our own.
@@ -28,7 +28,7 @@ export function Products() {
         </Reveal>
 
         {products.length > 0 ? (
-          <Reveal delay={100} className="mt-14 grid gap-8 md:grid-cols-2">
+          <Reveal delay={100} direction="right" className="mt-14 grid gap-8 md:grid-cols-2">
             {products.map((product) => (
               <article key={product.name} className="border-t border-line pt-6">
                 <h3 className="text-xl font-medium tracking-[-0.01em]">{product.name}</h3>
@@ -40,7 +40,7 @@ export function Products() {
             ))}
           </Reveal>
         ) : (
-          <Reveal delay={100} className="mt-14">
+          <Reveal delay={100} direction="right" className="mt-14">
             <div className="max-w-2xl">
               <p className="text-lg leading-relaxed text-muted">
                 Our product portfolio is growing. We are building independent software

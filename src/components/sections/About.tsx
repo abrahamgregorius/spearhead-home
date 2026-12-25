@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="about" className="py-18 md:py-24 lg:py-30">
       <Container>
-        <Reveal>
+        <Reveal direction="left">
           <SectionLabel>07 / About</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             Independent by nature. Engineering-led by design.
@@ -18,7 +18,7 @@ export function About() {
           </p>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={100} direction="right">
           <dl className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
             <div>
               <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">

@@ -7,7 +7,7 @@ export function SelectedWork() {
   return (
     <section id="work" className="py-18 md:py-24 lg:py-30">
       <Container>
-        <Reveal>
+        <Reveal direction="left">
           <SectionLabel>03 / Selected Work</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             Built to solve real problems.
@@ -19,7 +19,7 @@ export function SelectedWork() {
         </Reveal>
 
         {projects.length > 0 ? (
-          <Reveal delay={100} className="mt-14 grid gap-8 md:grid-cols-2">
+          <Reveal delay={100} direction="right" className="mt-14 grid gap-8 md:grid-cols-2">
             {projects
               .filter((project) => project.status === "published")
               .map((project) => (
@@ -36,7 +36,7 @@ export function SelectedWork() {
               ))}
           </Reveal>
         ) : (
-          <Reveal delay={100} className="mt-14">
+          <Reveal delay={100} direction="right" className="mt-14">
             <div className="border border-line bg-surface-muted/50 p-10 lg:p-14">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                 Case studies

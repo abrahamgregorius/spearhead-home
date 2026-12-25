@@ -61,17 +61,16 @@ export function Approach() {
       root.querySelectorAll("[data-stage]").forEach((stage) => {
         const name = stage.querySelector("h3");
         if (!name) return;
-        // Brighten the stage name from muted to ink instead of dimming the
-        // whole stage with opacity — keeps text contrast WCAG-AA at rest.
-        gsap.fromTo(
+        // Slide each stage in from the left; the stage name brightens from
+        // muted to ink. Color starts AA-compliant so text is never illegible.
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: stage, start: "top 80%", once: true },
+        });
+        tl.fromTo(stage, { x: -32 }, { x: 0, duration: 0.6, ease: "power2.out" }).fromTo(
           name,
           { color: "#7c8272" },
-          {
-            color: "#f1f3e8",
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: { trigger: stage, start: "top 80%", once: true },
-          }
+          { color: "#f1f3e8", duration: 0.6, ease: "power2.out" },
+          0
         );
       });
     },
@@ -81,7 +80,7 @@ export function Approach() {
   return (
     <section className="py-18 md:py-24 lg:py-30">
       <Container>
-        <Reveal>
+        <Reveal direction="left">
           <SectionLabel>06 / Our Approach</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             From the first idea to the final deployment.

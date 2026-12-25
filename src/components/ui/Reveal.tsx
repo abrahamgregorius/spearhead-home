@@ -4,18 +4,29 @@ import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
+type Direction = "up" | "left" | "right";
+
+const FROM: Record<Direction, { opacity: number; x: number; y: number }> = {
+  up: { opacity: 0, x: 0, y: 24 },
+  left: { opacity: 0, x: -56, y: 0 },
+  right: { opacity: 0, x: 56, y: 0 },
+};
+
 /**
- * Scroll-triggered entrance. Uses GSAP ScrollTrigger; content stays
- * visible when JS or animations are unavailable.
+ * Scroll-triggered entrance. Content slides in from the given direction
+ * (left/right = horizontal slide, up = rise). Uses opacity only, so content
+ * stays in the accessibility tree while visually hidden.
  */
 export function Reveal({
   children,
   className = "",
   delay = 0,
+  direction = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  direction?: Direction;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
 
@@ -28,20 +39,19 @@ export function Reveal({
 
       gsap.fromTo(
         el,
-        // opacity only (not autoAlpha): content stays in the accessibility
-        // tree while visually hidden, so heading order and SR output stay valid
-        { opacity: 0, y: 24 },
+        FROM[direction],
         {
           opacity: 1,
+          x: 0,
           y: 0,
-          duration: 0.8,
+          duration: 0.9,
           delay: delay / 1000, // prop is milliseconds; GSAP expects seconds
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         }
       );
     },
-    { scope: ref, dependencies: [delay] }
+    { scope: ref, dependencies: [delay, direction] }
   );
 
   return (

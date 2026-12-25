@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
+import { Parallax } from "@/components/ui/Parallax";
 import { ArchitectureVisual } from "@/components/sections/ArchitectureVisual";
 
 const capabilities = [
@@ -19,7 +20,7 @@ export function Studio() {
     <section id="studio" className="py-18 md:py-24 lg:py-30">
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <Reveal direction="left">
             <SectionLabel>04 / Studio</SectionLabel>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
               Software engineered around your business.
@@ -45,8 +46,10 @@ export function Studio() {
             </Link>
           </Reveal>
 
-          <Reveal delay={100} className="lg:pt-14">
-            <ArchitectureVisual />
+          <Reveal delay={100} direction="right" className="lg:pt-14">
+            <Parallax speed={4}>
+              <ArchitectureVisual />
+            </Parallax>
           </Reveal>
         </div>
       </Container>

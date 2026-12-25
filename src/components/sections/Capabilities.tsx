@@ -107,8 +107,8 @@ export function Capabilities() {
       initGsap();
       gsap.fromTo(
         el,
-        { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }
+        { autoAlpha: 0, x: 28 },
+        { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" }
       );
     },
     { scope: panelRef, dependencies: [active] }
@@ -117,7 +117,7 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="py-18 md:py-24 lg:py-30">
       <Container>
-        <Reveal>
+        <Reveal direction="left">
           <SectionLabel>02 / What We Do</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             From business problems to working technology.
@@ -125,7 +125,7 @@ export function Capabilities() {
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
-          <Reveal delay={60}>
+          <Reveal delay={60} direction="left">
             <ul>
               {capabilities.map((capability, index) => {
                 const isActive = index === active;
@@ -174,7 +174,7 @@ export function Capabilities() {
             </ul>
           </Reveal>
 
-          <Reveal delay={120} className="lg:pt-2">
+          <Reveal delay={120} direction="right" className="lg:pt-2">
             <div className="border border-line bg-surface p-6 lg:sticky lg:top-24">
               <div ref={panelRef}>
                 <CapabilityVisual active={active} />
