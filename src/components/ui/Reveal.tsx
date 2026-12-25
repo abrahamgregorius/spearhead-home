@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useGSAP } from "@gsap/react";
+import { initGsap, prefersReducedMotion } from "@/lib/gsap";
 
+/**
+ * Scroll-triggered entrance. Uses GSAP ScrollTrigger; content stays
+ * visible when JS or animations are unavailable.
+ */
 export function Reveal({
   children,
   className = "",
@@ -12,32 +18,32 @@ export function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisible(true);
-          io.disconnect();
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
+      initGsap();
+      if (prefersReducedMotion()) return;
+
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, y: 24 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.8,
+          delay,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
         }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+      );
+    },
+    { scope: ref, dependencies: [delay] }
+  );
 
   return (
-    <div
-      ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-      } ${className}`}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

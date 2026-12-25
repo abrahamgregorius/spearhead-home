@@ -1,31 +1,53 @@
+"use client";
+
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 export function Hero() {
-  return (
-    <section id="top" className="pb-20 pt-14 md:pb-24 md:pt-20 lg:pb-28 lg:pt-28">
-      <Container>
-        <Reveal>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-            Technology Company &amp; Software Studio
-          </p>
-          <h1 className="mt-6 max-w-4xl text-[42px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl lg:text-[76px]">
-            Technology that moves business forward.
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-            We design, build, and develop software products and intelligent systems for a
-            world that never stands still.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button href="#work">Explore our work</Button>
-            <Button href="#contact" variant="secondary">
-              Get in touch
-            </Button>
-          </div>
-        </Reveal>
+  const ref = useRef<HTMLElement | null>(null);
 
-        <Reveal delay={120} className="mt-16 lg:mt-24">
+  useGSAP(
+    () => {
+      if (!ref.current || prefersReducedMotion()) return;
+      initGsap();
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from("[data-hero-eyebrow]", { autoAlpha: 0, y: 16, duration: 0.6 })
+        .from("[data-hero-headline]", { autoAlpha: 0, y: 32, duration: 0.8 }, "-=0.35")
+        .from("[data-hero-description]", { autoAlpha: 0, y: 24, duration: 0.7 }, "-=0.45")
+        .from("[data-hero-ctas] > *", { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.08 }, "-=0.4")
+        .from("[data-hero-visual]", { autoAlpha: 0, y: 40, duration: 0.9 }, "-=0.3");
+    },
+    { scope: ref }
+  );
+
+  return (
+    <section ref={ref} id="top" className="pb-20 pt-14 md:pb-24 md:pt-20 lg:pb-28 lg:pt-28">
+      <Container>
+        <p data-hero-eyebrow className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+          Technology Company &amp; Software Studio
+        </p>
+        <h1
+          data-hero-headline
+          className="mt-6 max-w-4xl text-[42px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl lg:text-[76px]"
+        >
+          Technology that moves business forward.
+        </h1>
+        <p data-hero-description className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+          We design, build, and develop software products and intelligent systems for a
+          world that never stands still.
+        </p>
+        <div data-hero-ctas className="mt-10 flex flex-wrap gap-4">
+          <Button href="#work">Explore our work</Button>
+          <Button href="#contact" variant="secondary">
+            Get in touch
+          </Button>
+        </div>
+
+        <div data-hero-visual className="mt-16 lg:mt-24">
           <div className="grid border border-line bg-surface md:grid-cols-2">
             <div className="p-8 md:p-10">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
@@ -50,7 +72,7 @@ export function Hero() {
               </p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
