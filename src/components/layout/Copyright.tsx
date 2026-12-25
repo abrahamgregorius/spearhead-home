@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function Copyright() {
-  const [year, setYear] = useState(2026);
+  const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
+    if (ref.current) {
+      ref.current.textContent = String(new Date().getFullYear());
+    }
   }, []);
 
-  return <p>&copy; {year} Spearhead. All rights reserved.</p>;
+  return (
+    <p>
+      &copy; <span ref={ref}>2026</span> Spearhead. All rights reserved.
+    </p>
+  );
 }
