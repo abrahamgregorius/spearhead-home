@@ -59,11 +59,15 @@ export function Approach() {
       }
 
       root.querySelectorAll("[data-stage]").forEach((stage) => {
+        const name = stage.querySelector("h3");
+        if (!name) return;
+        // Brighten the stage name from muted to ink instead of dimming the
+        // whole stage with opacity — keeps text contrast WCAG-AA at rest.
         gsap.fromTo(
-          stage,
-          { autoAlpha: 0.25 },
+          name,
+          { color: "#6f6f6c" },
           {
-            autoAlpha: 1,
+            color: "#171717",
             duration: 0.5,
             ease: "power2.out",
             scrollTrigger: { trigger: stage, start: "top 80%", once: true },

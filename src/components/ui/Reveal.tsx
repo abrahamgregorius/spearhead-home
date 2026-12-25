@@ -28,9 +28,11 @@ export function Reveal({
 
       gsap.fromTo(
         el,
-        { autoAlpha: 0, y: 24 },
+        // opacity only (not autoAlpha): content stays in the accessibility
+        // tree while visually hidden, so heading order and SR output stay valid
+        { opacity: 0, y: 24 },
         {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           duration: 0.8,
           delay: delay / 1000, // prop is milliseconds; GSAP expects seconds
