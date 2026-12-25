@@ -1,13 +1,41 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { useGSAP } from "@gsap/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { SceneFallback } from "@/components/three/SceneFallback";
 import { initGsap, prefersReducedMotion } from "@/lib/gsap";
+
+/** Three.js is heavy: load it lazily and only render it client-side. */
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
+  ssr: false,
+  loading: () => <SceneFallback />,
+});
+
+function canRenderScene(): boolean {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (!window.matchMedia("(min-width: 768px)").matches) return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+/** Client-only environment snapshot; server and first render assume "no". */
+const noopSubscribe = () => () => {};
 
 export function Hero() {
   const ref = useRef<HTMLElement | null>(null);
+  const showScene = useSyncExternalStore(
+    noopSubscribe,
+    canRenderScene,
+    () => false
+  );
 
   useGSAP(
     () => {
@@ -72,6 +100,16 @@ export function Hero() {
               </p>
             </div>
           </div>
+
+          {showScene ? (
+            <div aria-hidden className="mt-8 h-[420px] border border-line bg-surface">
+              <HeroScene />
+            </div>
+          ) : (
+            <div className="mt-8">
+              <SceneFallback />
+            </div>
+          )}
         </div>
       </Container>
     </section>
