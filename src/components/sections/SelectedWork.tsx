@@ -8,9 +8,9 @@ export function SelectedWork() {
     <section id="work" className="py-18 md:py-24 lg:py-30">
       <Container>
         <Reveal>
-          <SectionLabel>01 / Selected Work</SectionLabel>
+          <SectionLabel>03 / Selected Work</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
-            Work built to solve real problems.
+            Built to solve real problems.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             A selection of software and digital systems developed through engineering and

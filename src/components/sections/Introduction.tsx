@@ -8,7 +8,7 @@ export function Introduction() {
       <Container>
         <Reveal className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionLabel>Introduction</SectionLabel>
+            <SectionLabel>01 / Introduction</SectionLabel>
             <h2 className="mt-4 max-w-lg text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
               We build technology for businesses and ideas worth moving forward.
             </h2>

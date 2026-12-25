@@ -7,7 +7,7 @@ export function About() {
     <section id="about" className="py-18 md:py-24 lg:py-30">
       <Container>
         <Reveal>
-          <SectionLabel>05 / About</SectionLabel>
+          <SectionLabel>07 / About</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             Independent by nature. Engineering-led by design.
           </h2>

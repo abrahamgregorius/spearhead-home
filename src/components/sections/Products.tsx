@@ -17,7 +17,7 @@ export function Products() {
     <section id="products" className="py-18 md:py-24 lg:py-30">
       <Container>
         <Reveal>
-          <SectionLabel>03 / Products</SectionLabel>
+          <SectionLabel>05 / Products</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[44px]">
             Building products of our own.
           </h2>
