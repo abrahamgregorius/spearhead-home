@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
-import { initGsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const stages = [
   {

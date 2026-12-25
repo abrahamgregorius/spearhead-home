@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SceneFallback } from "@/components/three/SceneFallback";
-import { initGsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 /** Three.js is heavy: load it lazily and only render it client-side. */
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {

@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
-import { initGsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
  * Scroll-triggered entrance. Uses GSAP ScrollTrigger; content stays
@@ -33,7 +33,7 @@ export function Reveal({
           autoAlpha: 1,
           y: 0,
           duration: 0.8,
-          delay,
+          delay: delay / 1000, // prop is milliseconds; GSAP expects seconds
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         }
