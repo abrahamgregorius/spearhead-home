@@ -19,7 +19,7 @@ export function Contact() {
             {contact.email ? (
               <a
                 href={`mailto:${contact.email}`}
-                className="mt-10 inline-flex h-12 items-center justify-center rounded-md bg-accent px-7 text-[15px] font-medium text-ink transition-[filter] duration-200 hover:brightness-95"
+                className="mt-10 inline-flex h-12 items-center justify-center rounded-md bg-accent px-7 text-[15px] font-medium text-[#141708] transition-[filter] duration-200 hover:brightness-90"
               >
                 Start a conversation
               </a>
@@ -27,7 +27,7 @@ export function Contact() {
               <div className="mt-10">
                 <span
                   aria-disabled="true"
-                  className="inline-flex h-12 cursor-not-allowed items-center justify-center rounded-md bg-accent px-7 text-[15px] font-medium text-ink opacity-80"
+                  className="inline-flex h-12 cursor-not-allowed items-center justify-center rounded-md bg-accent px-7 text-[15px] font-medium text-[#141708] opacity-80"
                 >
                   Start a conversation
                 </span>

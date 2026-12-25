@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/navigation";
 
@@ -38,8 +39,8 @@ export function Navbar() {
         aria-label="Main"
         className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-5 md:px-8 lg:px-16"
       >
-        <Link href="#top" className="text-[17px] font-semibold tracking-tight">
-          spearhead.
+        <Link href="#top" className="flex items-center">
+          <Image src="/logo.png" alt="Spearhead" width={920} height={192} className="h-7 w-auto" priority />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -54,7 +55,7 @@ export function Navbar() {
           ))}
           <Link
             href="#contact"
-            className="inline-flex h-9 items-center rounded-md bg-ink px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-black"
+            className="inline-flex h-9 items-center rounded-md bg-accent px-4 text-sm font-medium text-[#141708] transition-[filter] duration-200 hover:brightness-90"
           >
             Contact
           </Link>
@@ -88,7 +89,7 @@ export function Navbar() {
             <Link
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center rounded-md bg-ink text-[15px] font-medium text-white"
+              className="mt-2 inline-flex h-11 items-center justify-center rounded-md bg-accent text-[15px] font-medium text-[#141708] transition-[filter] duration-200 hover:brightness-90"
             >
               Contact
             </Link>

@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAFAF8",
+          backgroundColor: "#0d0f0a",
           padding: 80,
         }}
       >
@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           style={{
             fontSize: 40,
             fontWeight: 600,
-            color: "#171717",
+            color: "#f1f3e8",
             letterSpacing: "-0.02em",
           }}
         >
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
           style={{
             fontSize: 72,
             fontWeight: 600,
-            color: "#171717",
+            color: "#f1f3e8",
             letterSpacing: "-0.03em",
             lineHeight: 1.1,
             maxWidth: 940,
@@ -41,8 +41,8 @@ export default function OpengraphImage() {
           Technology that moves business forward.
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 48, height: 14, backgroundColor: "#C8F169" }} />
-          <div style={{ fontSize: 28, color: "#858585" }}>
+          <div style={{ width: 48, height: 14, backgroundColor: "#A3E635" }} />
+          <div style={{ fontSize: 28, color: "#a4aa97" }}>
             Technology Company &amp; Software Studio
           </div>
         </div>

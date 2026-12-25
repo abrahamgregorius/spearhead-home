@@ -65,9 +65,9 @@ export function Approach() {
         // whole stage with opacity — keeps text contrast WCAG-AA at rest.
         gsap.fromTo(
           name,
-          { color: "#6f6f6c" },
+          { color: "#7c8272" },
           {
-            color: "#171717",
+            color: "#f1f3e8",
             duration: 0.5,
             ease: "power2.out",
             scrollTrigger: { trigger: stage, start: "top 80%", once: true },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { navLinks, contact } from "@/data/navigation";
 import { Container } from "@/components/ui/Container";
 import { Copyright } from "@/components/layout/Copyright";
@@ -9,7 +10,7 @@ export function Footer() {
       <Container className="py-14 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <p className="text-[17px] font-semibold tracking-tight">spearhead.</p>
+            <Image src="/logo.png" alt="Spearhead" width={920} height={192} className="h-7 w-auto" />
             <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-muted">
               Technology that moves business forward.
             </p>

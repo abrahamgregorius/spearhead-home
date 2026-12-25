@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -8,6 +8,10 @@ const geist = Geist({
   variable: "--font-geist-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#0d0f0a",
+};
 
 const title = "Spearhead — Technology Company & Software Studio";
 const description =

@@ -10,9 +10,9 @@ function moduleHeight(i: number): number {
   return 0.25 + Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1) * 1.6;
 }
 
-const ACCENT = new THREE.Color("#c8f169");
-const DARK = new THREE.Color("#171717");
-const MUTED = new THREE.Color("#d9d9d4");
+const ACCENT = new THREE.Color("#a3e635");
+const DARK = new THREE.Color("#22261a");
+const MUTED = new THREE.Color("#3d4430");
 
 const COLS = 7;
 const ROWS = 7;
@@ -79,10 +79,10 @@ export default function HeroScene() {
         args={[12, 12]}
         cellSize={0.5}
         cellThickness={0.6}
-        cellColor="#e8e8e5"
+        cellColor="#252a1c"
         sectionSize={2.5}
         sectionThickness={1}
-        sectionColor="#c9c9c2"
+        sectionColor="#39412a"
         fadeDistance={14}
         fadeStrength={1.5}
         infiniteGrid

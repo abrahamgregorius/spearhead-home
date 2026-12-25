@@ -8,9 +8,9 @@ type ButtonProps = {
 };
 
 const variantStyles = {
-  primary: "bg-ink text-white hover:bg-black",
+  primary: "bg-accent text-[#141708] hover:brightness-90",
   secondary: "border border-line text-ink hover:border-ink",
-  accent: "bg-accent text-ink hover:brightness-95",
+  accent: "bg-accent text-[#141708] hover:brightness-90",
 };
 
 export function Button({ href, variant = "primary", className = "", children }: ButtonProps) {
